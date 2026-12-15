@@ -12,6 +12,7 @@
 - **#0004（2026-10-26）PWA化と公開用の素材とネイティブ連携**: アイコン・manifest・Service Worker（オフライン）・OGP 画像・サポートページを作った。iOS アプリ（Capacitor）のときだけ動く触覚・記録の二重保存（Preferences）・毎朝の通知・状態バーの色・裏に回ったときの停止を入れた（Web では何もしない）。結果のコピー文の最後に公開 URL、設定にサポートへのリンク。段取り名人の #0006 と同じ作り。エンジンは変えていない（VERSION 3 のまま）
 - **#0005（2026-10-26）iOSアプリ化**: `ios-app/` に Capacitor 7 の iOS プロジェクト（Bundle ID `work.ltv.hosoku`・iPhone・縦向きのみ・5つのプラグイン・プライバシーマニフェスト）、App Store 用のスクリーンショット（3サイズ×6枚）、`岩崎さんへの引き渡し手順.md`。GitHub Actions のビルド確認（`.github/workflows/ios-build.yml`）、`.gitignore`、`_config.yml`。段取り名人の #0007 と同じ作り
 - **#0006（2026-10-26）GitHub Pages で公開とビルド確認**: git のリポジトリ `kiyotake1229/hosoku-hunter` を作って GitHub Pages で一般公開。iOS のビルド（シミュレータ向け・実機向け）が GitHub Actions で通ることを確かめた
+- **#0007（2026-12-15）起動のときに画面が真っ黒になる不具合**: iOS アプリの起動画面の画像（2732×2732）が iOS 27.2 の上限を超えていて、起動のときに画面が真っ黒になっていた。2048×2048 に縮め、`npm run icons` の最後でも縮めるようにし、GitHub Actions のビルド確認で大きさを見張るようにした。アプリ本体は変えていない
 
 | 項目 | 内容 |
 |------|------|
@@ -58,6 +59,7 @@
 | #0004 | [PWA化と公開用の素材とネイティブ連携](docs/20261026_NEW_0004_ALL_PWA化と公開用の素材とネイティブ連携.md)（アイコン・manifest・sw.js・OGP・サポートページ・使う Capacitor プラグイン） |
 | #0005 | [iOSアプリ化](docs/20261026_NEW_0005_IOS_iOSアプリ化.md)（Capacitor 7・Info.plist・プライバシーマニフェスト・ビルド確認・スクリーンショット・引き渡し手順） |
 | #0006 | [GitHub Pages で公開とビルド確認](docs/20261026_DPL_0006_ALL_GitHubPagesで公開とビルド確認.md)（リポジトリ・Pages の設定・公開サイトの確認・iOS ビルドの結果） |
+| #0007 | [起動のときに画面が真っ黒になる不具合](docs/20261215_BUG_0007_IOS_起動画面が真っ黒になる不具合.md)（iOS アプリの起動画面の画像を 2048px に。ビルド確認で大きさを見張る） |
 
 機能追加・バグ修正・改善をしたら、1件ごとに文書を足して `bash docs/manager/generate_docs_json.sh` を実行する。
 
